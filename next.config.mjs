@@ -10,7 +10,7 @@ const nextConfig = {
     return [
       {
         source: '/book',
-        destination: 'https://calendly.com/aniruddhgupta5/discovery-call',
+        destination: 'https://calendly.com/shashwat-gupta-wecode4u/technical-review-30-minutes',
         permanent: false,
       },
     ]
