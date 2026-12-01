@@ -8,7 +8,6 @@ const clients = [
   { name: "Peppyprints", logo: "/logos/peppyprints.png" },
   { name: "RC-Air", logo: "/logos/rc-air.png" },
   { name: "Mercolocal", logo: "/logos/mercolocal.png" },
-  { name: "Kusava", logo: "/logos/kusava.png" },
 ]
 
 function ClientLogo({ client }: { client: { name: string; logo: string } }) {
@@ -38,7 +37,7 @@ export function LogoMarquee() {
           className="text-center mb-12"
         >
           <p className="text-sm font-semibold text-[#78716c] tracking-wide uppercase">
-            Trusted by innovative companies
+            Clients who stayed
           </p>
         </motion.div>
       </div>

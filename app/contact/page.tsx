@@ -15,8 +15,8 @@ const localBusinessSchema = {
   '@id': 'https://www.wecode4u.com/#localbusiness',
   name: 'WeCode4U',
   url: 'https://www.wecode4u.com',
-  email: 'support@wecode4u.com',
-  description: 'Custom software development company with 30+ years of experience delivering enterprise software, mobile apps, and cloud solutions.',
+  email: 'info@wecode4u.com',
+  description: 'Long-term engineering team for finance, operations and data systems, delivering enterprise software since 2007.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Shyam Nagar',
@@ -42,7 +42,7 @@ const faqSchema = {
   '@type': 'FAQPage',
   mainEntity: [
     { '@type': 'Question', name: 'How quickly can you start on my project?', acceptedAnswer: { '@type': 'Answer', text: "We typically begin new projects within 1-2 weeks of signing, depending on our current capacity and your project's requirements." } },
-    { '@type': 'Question', name: 'Do you work with clients outside of India?', acceptedAnswer: { '@type': 'Answer', text: 'Absolutely! We serve clients globally, with significant experience working with teams in North America, Europe, and Asia-Pacific regions.' } },
+    { '@type': 'Question', name: 'How do you work with US teams?', acceptedAnswer: { '@type': 'Answer', text: 'Daily overlap with US hours, one accountable lead, a demo every sprint.' } },
     { '@type': 'Question', name: "What's your typical project timeline?", acceptedAnswer: { '@type': 'Answer', text: 'Timelines vary based on project scope. MVPs typically take 8-12 weeks, while larger enterprise projects may span 4-6 months or more.' } },
     { '@type': 'Question', name: 'Do you offer ongoing support after launch?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, we offer flexible support and maintenance packages to ensure your application continues to perform optimally after launch.' } },
   ],

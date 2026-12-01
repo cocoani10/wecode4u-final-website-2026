@@ -1,5 +1,16 @@
 "use server"
 
+function escapeHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
+const CONTACT_RECIPIENTS = ["shashwat.gupta@wecode4u.com"]
+
 export async function submitContactForm(formData: {
   name: string
   email: string
@@ -15,20 +26,29 @@ export async function submitContactForm(formData: {
   }
 
   try {
+    const name = escapeHtml(formData.name)
+    const email = escapeHtml(formData.email)
+    const company = escapeHtml(formData.company)
+    const budgetRange = escapeHtml(formData.budgetRange)
+    const projectDetails = escapeHtml(formData.projectDetails)
+
     const htmlBody = `
       <h2>New WeCode4U Contact Form Submission</h2>
-      <p><strong>Name:</strong> ${formData.name}</p>
-      <p><strong>Email:</strong> ${formData.email}</p>
-      <p><strong>Company:</strong> ${formData.company || "Not provided"}</p>
-      <p><strong>Budget Range:</strong> ${formData.budgetRange || "Not selected"}</p>
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Email:</strong> ${email}</p>
+      <p><strong>Company:</strong> ${company || "Not provided"}</p>
+      <p><strong>Budget Range:</strong> ${budgetRange || "Not selected"}</p>
       <br />
       <h3>Project Details:</h3>
-      <p style="white-space: pre-wrap;">${formData.projectDetails}</p>
+      <p style="white-space: pre-wrap;">${projectDetails}</p>
     `
 
     // By default Resend provides an onboarding email domain for testing.
-    // In production, this should be set to an authenticated domain the user owns.
+    // In production, set RESEND_FROM_EMAIL to an authenticated wecode4u.com sender.
     const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev"
+
+    // Strip line breaks from the subject to prevent header injection.
+    const subjectName = String(formData.name ?? "").replace(/[\r\n]+/g, " ")
 
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -37,9 +57,10 @@ export async function submitContactForm(formData: {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "onboarding@resend.dev",
-        to: "alind.gupta@wecode4u.com",
-        subject: `New WeCode4U Contact Form Submission — ${formData.name}`,
+        from: fromEmail,
+        to: CONTACT_RECIPIENTS,
+        reply_to: formData.email,
+        subject: `New WeCode4U Contact Form Submission: ${subjectName}`,
         html: htmlBody,
       }),
     })

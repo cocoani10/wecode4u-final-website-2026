@@ -4,6 +4,8 @@ import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
 import { MapPin, Linkedin, Mail } from "lucide-react"
 import { ContactForm } from "./contact-form"
+import { Button } from "@/components/ui/button"
+import { BOOKING_URL, BOOKING_LABEL, PUBLIC_EMAIL } from "@/lib/site"
 
 export function ContactPageContent() {
   const heroRef = useRef(null)
@@ -20,11 +22,18 @@ export function ContactPageContent() {
             transition={{ duration: 0.6 }} className="max-w-3xl">
             <span className="text-sm font-semibold text-[#fb6e3e] tracking-wide uppercase mb-4 block">Contact Us</span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1a1916] tracking-[-0.04em] mb-6 text-balance">
-              Let&apos;s Build Something Great
+              Book a 30-minute technical review, or tell us about your system below.
             </h1>
             <p className="text-xl text-[#78716c] leading-relaxed">
-              Ready to start your project? Fill out the form below and we&apos;ll get back to you within 24 hours.
+              Prefer to write first? Fill out the form below and we&apos;ll get back to you within 24 hours.
             </p>
+            <Button
+              asChild
+              size="lg"
+              className="mt-8 bg-[#fb6e3e] hover:bg-[#e85a2a] text-white font-semibold px-8 h-12 shadow-lg shadow-[#fb6e3e]/25"
+            >
+              <a href={BOOKING_URL}>{BOOKING_LABEL}</a>
+            </Button>
           </motion.div>
         </div>
       </section>
@@ -58,8 +67,8 @@ export function ContactPageContent() {
                     <Mail className="w-6 h-6 text-[#fb6e3e]" />
                   </div>
                   <h3 className="text-lg font-bold text-[#1a1916] mb-2">Email Us</h3>
-                  <a href="mailto:support@wecode4u.com" className="text-[#fb6e3e] hover:underline">
-                    support@wecode4u.com
+                  <a href={`mailto:${PUBLIC_EMAIL}`} className="text-[#fb6e3e] hover:underline">
+                    {PUBLIC_EMAIL}
                   </a>
                 </div>
 
@@ -95,7 +104,7 @@ export function ContactPageContent() {
           <div className="space-y-6">
             {[
               { q: "How quickly can you start on my project?", a: "We typically begin new projects within 1-2 weeks of signing, depending on our current capacity and your project's requirements." },
-              { q: "Do you work with clients outside of India?", a: "Absolutely! We serve clients globally, with significant experience working with teams in North America, Europe, and Asia-Pacific regions." },
+              { q: "How do you work with US teams?", a: "Daily overlap with US hours, one accountable lead, a demo every sprint." },
               { q: "What's your typical project timeline?", a: "Timelines vary based on project scope. MVPs typically take 8-12 weeks, while larger enterprise projects may span 4-6 months or more." },
               { q: "Do you offer ongoing support after launch?", a: "Yes, we offer flexible support and maintenance packages to ensure your application continues to perform optimally after launch." },
             ].map((faq, index) => (

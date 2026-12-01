@@ -4,14 +4,15 @@ import { motion, useInView } from "framer-motion"
 import { useEffect, useRef } from "react"
 import { Shield, Users, Clock, Award, Check, ArrowRight, GraduationCap, Zap, HeartHandshake, Lock, FileCheck } from "lucide-react"
 import { CountUp } from "@/components/shared/count-up"
+import { BOOKING_URL, BOOKING_LABEL } from "@/lib/site"
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
 
 const trustStats = [
-  { value: 500, suffix: "+", label: "Projects delivered" },
-  { value: 30,  suffix: "+", label: "Years in business"  },
-  { value: 100, suffix: "%", label: "Client retention"   },
-  { value: 2,   suffix: "×", label: "Certified"          },
+  { value: 1000, suffix: "+", label: "Newspapers on our platform" },
+  { value: 2007, suffix: "", text: "2007", label: "Since" },
+  { value: 6,   suffix: "+", label: "Clients stay 6+ years on average" },
+  { value: 2,   suffix: "×", label: "ISO 27001 and 27701"          },
 ]
 
 const comparisonRows = [
@@ -43,9 +44,9 @@ const comparisonRows = [
 ]
 
 const teamQualities = [
-  { title: "Selective Hiring",       description: "Multi-stage technical, communication, and culture screening.",                       stat: "Top 3% accepted"         },
-  { title: "Continuous Learning",    description: "Engineers continuously sharpen skills through structured development.",               stat: "10% time invested annually" },
-  { title: "Cross-Industry Depth",   description: "Experience across fintech, healthcare, logistics, SaaS and more.",                   stat: "15+ industries served"   },
+  { title: "Selective Hiring",       description: "Multi-stage technical, communication, and culture screening.",                       stat: "Technical and communication interviews" },
+  { title: "Continuous Learning",    description: "Engineers continuously sharpen skills through structured development.",               stat: "Learning time built into the year" },
+  { title: "Cross-Industry Depth",   description: "Experience across fintech, healthcare, logistics, SaaS and more.",                   stat: "Publishing, e-commerce, manufacturing, professional services" },
 ]
 
 const certifications = [
@@ -160,7 +161,7 @@ export function WhyUsContent() {
                 className={"group cursor-default " + (i === 0 ? "pr-6 lg:pr-10" : i === 1 ? "pl-6 lg:px-10 border-l border-[#e7e5e4]" : i === 2 ? "pr-6 lg:px-10 lg:border-l lg:border-[#e7e5e4]" : "pl-6 lg:pl-10 border-l border-[#e7e5e4]")}
               >
                 <div className="text-4xl lg:text-[2.75rem] font-semibold text-[#1a1916] tracking-[-0.03em] mb-1.5 transition-colors duration-200 group-hover:text-[#1a1916]">
-                  <CountUp to={stat.value} suffix={stat.suffix} />
+                  {"text" in stat ? stat.text : <CountUp to={stat.value} suffix={stat.suffix} />}
                 </div>
                 <div className="text-[14px] font-medium text-[#78716c] leading-snug">{stat.label}</div>
               </motion.div>
@@ -187,13 +188,13 @@ export function WhyUsContent() {
                 <div className="w-10 h-10 rounded-xl bg-[#fb6e3e]/10 border border-[#fb6e3e]/15 flex items-center justify-center mb-10">
                   <Clock className="w-5 h-5 text-[#fb6e3e]" strokeWidth={1.5} />
                 </div>
-                <div className="text-[3.5rem] lg:text-[4rem] font-bold text-[#1a1916] tracking-[-0.05em] leading-none mb-3">30+</div>
-                <h3 className="text-xl font-bold text-[#1a1916] tracking-tight mb-4">Years Proven Delivery</h3>
+                <div className="text-[3.5rem] lg:text-[4rem] font-bold text-[#1a1916] tracking-[-0.05em] leading-none mb-3">Since 2007</div>
+                <h3 className="text-xl font-bold text-[#1a1916] tracking-tight mb-4">Proven Delivery</h3>
                 <p className="text-[15px] text-[#6b6a67] leading-relaxed max-w-xs">Deep organizational experience navigating complex architecture and platform shifts.</p>
               </div>
               <div className="mt-10 pt-6 border-t border-[#f0eeec] flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#fb6e3e]/50" />
-                <span className="text-[11px] font-medium text-[#a8a29e] tracking-wide">100% Client Retention</span>
+                <span className="text-[11px] font-medium text-[#a8a29e] tracking-wide">Led by Alind Gupta, 30+ years building business software</span>
               </div>
             </motion.div>
 
@@ -252,7 +253,7 @@ export function WhyUsContent() {
                 <p className="text-[15px] text-[#6b6a67] leading-relaxed max-w-lg">{quality.description}</p>
                 <div className="flex items-center gap-3 md:justify-end">
                   <div className="h-6 w-px bg-[#e7e5e4] hidden md:block" />
-                  <span className="text-[12px] font-bold text-[#fb6e3e] tracking-widest uppercase whitespace-nowrap">{quality.stat}</span>
+                  <span className="text-[12px] font-bold text-[#fb6e3e] tracking-widest uppercase">{quality.stat}</span>
                 </div>
               </motion.div>
             ))}
@@ -346,6 +347,10 @@ export function WhyUsContent() {
                 <div className="w-1.5 h-1.5 rounded-full bg-[#a8a29e]" />
                 <span className="text-[11.5px] text-[#a8a29e] leading-snug">Certifications maintained through annual independent third-party audits.</span>
               </motion.div>
+              <p className="text-[11.5px] text-[#a8a29e] leading-snug pl-1">
+                ISO/IEC 27001:2022 certified by Royal Impact Certification Ltd. ISO 27701:2019 certified by Euroglobe Registrars. Certificates available on request. Verify at{" "}
+                <a href="https://www.iafcertsearch.org" target="_blank" rel="noopener" className="underline hover:text-[#6b6a67]">iafcertsearch.org</a>
+              </p>
             </div>
           </div>
         </div>
@@ -361,8 +366,8 @@ export function WhyUsContent() {
             <p className="text-xl text-[#6b6a67] mb-10 max-w-2xl mx-auto leading-relaxed">
               No sales pitch. A direct conversation about what you&apos;re building and whether we&apos;re the right fit for your team.
             </p>
-            <a href="/contact" className="inline-flex items-center gap-3 bg-[#fb6e3e] text-white px-10 py-5 rounded-lg font-bold text-lg hover:bg-[#ea5d2d] hover:-translate-y-1 hover:shadow-xl hover:shadow-[#fb6e3e]/20 transition-all duration-300">
-              Start a conversation
+            <a href={BOOKING_URL} className="inline-flex items-center gap-3 bg-[#fb6e3e] text-white px-10 py-5 rounded-lg font-bold text-lg hover:bg-[#ea5d2d] hover:-translate-y-1 hover:shadow-xl hover:shadow-[#fb6e3e]/20 transition-all duration-300">
+              {BOOKING_LABEL}
               <ArrowRight className="w-6 h-6" />
             </a>
           </motion.div>

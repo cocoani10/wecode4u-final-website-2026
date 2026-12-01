@@ -51,7 +51,7 @@ export function Footer() {
               </Link>
               <p className="text-[#78716c] leading-relaxed mb-6 max-w-sm">
                 Building enterprise-grade software solutions for ambitious companies worldwide.
-                For 30+ years.
+                Since 2007.
               </p>
 
               {/* Contact Info */}

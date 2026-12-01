@@ -39,7 +39,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "Is offshore software development cheaper than hiring locally?",
         answer:
-          "Yes. Offshore development teams in India typically cost 40–60% less than equivalent US-based teams for the same seniority level, mainly due to cost-of-living differences rather than lower quality. A senior US engineer averages $120,000–$160,000 per year; an equivalent offshore senior engineer averages $35,000–$55,000 per year.",
+          "Yes. Offshore development teams in India typically cost less than equivalent US-based teams for the same seniority level, mainly due to cost-of-living differences rather than lower quality. A senior US engineer averages $120,000–$160,000 per year; an equivalent offshore senior engineer averages $35,000–$55,000 per year.",
       },
       {
         question: "What factors increase custom software development costs the most?",

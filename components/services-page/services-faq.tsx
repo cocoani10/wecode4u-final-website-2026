@@ -2,7 +2,7 @@ export const servicesFaq = [
   {
     question: "How much does custom software development cost?",
     answer:
-      "Most custom software projects at WeCode4U range from $15,000 for a focused MVP to $150,000+ for complex enterprise platforms. The main cost drivers are scope, integrations, and team size. A dedicated offshore team typically costs 40–60% less than equivalent US-based development without compromising on senior engineering talent.",
+      "Most custom software projects at WeCode4U range from $15,000 for a focused MVP to $150,000+ for complex enterprise platforms. The main cost drivers are scope, integrations, and team size. Every engagement is staffed with senior engineers only.",
   },
   {
     question: "How long does it take to build custom software?",
@@ -12,7 +12,7 @@ export const servicesFaq = [
   {
     question: "How does working with an offshore development team work?",
     answer:
-      "You get a dedicated team of senior engineers who work as an extension of your company — shared tools, daily communication, and overlapping hours with US and UK time zones. WeCode4U has delivered offshore projects from Jaipur, India since 1994, with process maturity certified under ISO 27001 and ISO 27701.",
+      "You get a dedicated team of senior engineers who work as an extension of your company: shared tools, daily communication, and overlapping hours with US and UK time zones. WeCode4U has delivered offshore projects from Jaipur, India, since 2007, with process maturity certified under ISO 27001 and ISO 27701.",
   },
   {
     question: "What technologies does WeCode4U work with?",
@@ -27,7 +27,7 @@ export const servicesFaq = [
   {
     question: "What engagement models do you offer?",
     answer:
-      "Three models: a dedicated development team on a monthly basis (most popular for ongoing product work), fixed-scope project delivery for well-defined builds, and staff augmentation to extend your existing engineering team with specific skills. Most clients start with a 2-week paid discovery to de-risk the engagement.",
+      "Most clients start with a free 30-minute technical review, then a 2-week discovery sprint at a fixed price, then a long-term team of senior engineers who build, run and improve the system. For well-defined builds we also offer a fixed-scope project. Monthly pricing per engineer, agreed before we start.",
   },
 ]
 

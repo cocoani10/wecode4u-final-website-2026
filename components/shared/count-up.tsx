@@ -14,13 +14,16 @@ interface CountUpProps {
 export function CountUp({ to, suffix = "", duration = 1.6, decimal = false }: CountUpProps) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true })
-  const count = useMotionValue(0)
+  // Start at the final value so SSR, crawlers and no-JS show the real number.
+  // The count-from-zero animation only runs after mount, once in view.
+  const count = useMotionValue(to)
   const rounded = useTransform(count, (v) =>
     decimal ? v.toFixed(1) + suffix : Math.round(v) + suffix
   )
 
   useEffect(() => {
     if (!inView) return
+    count.set(0)
     const ctrl = animate(count, to, { duration, ease: "easeOut" })
     return ctrl.stop
   }, [inView, to, count, duration])

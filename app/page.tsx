@@ -8,10 +8,10 @@ import { CTA } from "@/components/cta"
 
 export const metadata: Metadata = {
   title: 'Custom Software Development Company | WeCode4U',
-  description: 'WeCode4U is a trusted custom software development company with 30+ years of experience. We build enterprise web apps, mobile solutions, and cloud infrastructure for ambitious companies in the US and globally.',
+  description: 'WeCode4U is a long-term engineering team for finance, operations and data systems. Senior engineers, ISO 27001 and ISO 27701 certified, building and running software for clients in the US and globally since 2007.',
   openGraph: {
     title: 'Custom Software Development Company | WeCode4U',
-    description: 'WeCode4U is a trusted custom software development company with 30+ years of experience. We build enterprise web apps, mobile solutions, and cloud infrastructure for ambitious companies in the US and globally.',
+    description: 'WeCode4U is a long-term engineering team for finance, operations and data systems. Senior engineers, ISO 27001 and ISO 27701 certified, building and running software for clients in the US and globally since 2007.',
     url: 'https://www.wecode4u.com',
     images: [{ url: 'https://www.wecode4u.com/og-image.png', width: 1200, height: 630 }],
   },

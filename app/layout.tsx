@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: '%s | WeCode4U',
     default: 'Custom Software Development Company | WeCode4U',
   },
-  description: 'WeCode4U is a trusted custom software development company with 30+ years of experience. We build enterprise web apps, mobile solutions, and cloud infrastructure for ambitious companies in the US and globally.',
+  description: 'WeCode4U is a long-term engineering team for finance, operations and data systems. Senior engineers, ISO 27001 and ISO 27701 certified, building and running software for clients in the US and globally since 2007.',
   keywords: [
     'custom software development',
     'offshore software development',
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     url: 'https://www.wecode4u.com',
     siteName: 'WeCode4U',
     title: 'Custom Software Development Company | WeCode4U',
-    description: 'WeCode4U is a trusted custom software development company with 30+ years of experience. We build enterprise web apps, mobile solutions, and cloud infrastructure for ambitious companies in the US and globally.',
+    description: 'WeCode4U is a long-term engineering team for finance, operations and data systems. Senior engineers, ISO 27001 and ISO 27701 certified, building and running software for clients in the US and globally since 2007.',
     images: [
       {
         url: 'https://www.wecode4u.com/og-image.png',
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Custom Software Development Company | WeCode4U',
-    description: 'WeCode4U is a trusted custom software development company with 30+ years of experience. Enterprise software, mobile apps, and cloud solutions.',
+    description: 'WeCode4U is a long-term engineering team for finance, operations and data systems. Senior engineers, ISO 27001 and ISO 27701 certified. Since 2007.',
     images: ['https://www.wecode4u.com/og-image.png'],
   },
   alternates: {
@@ -95,8 +95,8 @@ const organizationSchema = {
       name: 'WeCode4U',
       url: 'https://www.wecode4u.com',
       logo: 'https://www.wecode4u.com/logo.png',
-      foundingDate: '1994',
-      description: 'WeCode4U is a custom software development company with 30+ years of experience delivering enterprise software, mobile apps, and cloud solutions for clients in the US and globally.',
+      foundingDate: '2007',
+      description: 'WeCode4U is a long-term engineering team for finance, operations and data systems, building enterprise software, mobile apps, and cloud solutions for clients in the US and globally since 2007.',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Shyam Nagar',
@@ -105,7 +105,7 @@ const organizationSchema = {
         addressCountry: 'IN',
       },
       areaServed: ['US', 'GB', 'AU', 'CA', 'IN'],
-      email: 'support@wecode4u.com',
+      email: 'info@wecode4u.com',
       sameAs: ['https://linkedin.com/company/wecode4u'],
       hasCredential: [
         {
@@ -125,14 +125,9 @@ const organizationSchema = {
         'UI/UX Design',
         'Quality Assurance',
         'Legacy System Modernization',
-        'Offshore Development',
         'Enterprise Software',
         'Product Development',
       ],
-      numberOfEmployees: {
-        '@type': 'QuantitativeValue',
-        minValue: 25,
-      },
     },
     {
       '@type': 'WebSite',
