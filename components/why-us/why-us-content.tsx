@@ -347,6 +347,10 @@ export function WhyUsContent() {
                 <div className="w-1.5 h-1.5 rounded-full bg-[#a8a29e]" />
                 <span className="text-[11.5px] text-[#a8a29e] leading-snug">Certifications maintained through annual independent third-party audits.</span>
               </motion.div>
+              <p className="text-[11.5px] text-[#a8a29e] leading-snug pl-1">
+                ISO/IEC 27001:2022 certified by Royal Impact Certification Ltd. ISO 27701:2019 certified by Euroglobe Registrars. Certificates available on request. Verify at{" "}
+                <a href="https://www.iafcertsearch.org" target="_blank" rel="noopener" className="underline hover:text-[#6b6a67]">iafcertsearch.org</a>
+              </p>
             </div>
           </div>
         </div>

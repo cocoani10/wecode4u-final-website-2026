@@ -235,6 +235,11 @@ export function Hero() {
             <p className="mt-3 text-sm text-[#78716c] text-center lg:text-left">
               30 minutes. You leave with a written one-page note. No pitch.
             </p>
+            <p className="mt-2 text-sm text-center lg:text-left">
+              <Link href="/sample-review" className="text-[#fb6e3e] hover:underline">
+                See a sample note &rarr;
+              </Link>
+            </p>
 
             {/* Trust Indicators */}
             <motion.div
