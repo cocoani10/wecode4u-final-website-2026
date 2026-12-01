@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion"
 import { ServicesFAQ } from "@/components/services-page/services-faq"
 import { useRef, useEffect, useState } from "react"
 import { Code2, Smartphone, Cloud, TestTube2, Database, BrainCircuit, ArrowRight, Check } from "lucide-react"
+import { BOOKING_URL, BOOKING_LABEL } from "@/lib/site"
 
 // ─── Service animations ────────────────────────────────────────────────────────
 
@@ -618,8 +619,8 @@ export function ServicesPageContent() {
           <p className="text-xl text-[#78716c] mb-8">
             Let&apos;s discuss how we can help bring your vision to life.
           </p>
-          <a href="/contact" className="inline-flex items-center gap-2 bg-[#fb6e3e] text-white px-8 py-4 rounded-lg font-semibold hover:bg-[#ea5d2d] transition-colors">
-            Get in Touch
+          <a href={BOOKING_URL} className="inline-flex items-center gap-2 bg-[#fb6e3e] text-white px-8 py-4 rounded-lg font-semibold hover:bg-[#ea5d2d] transition-colors">
+            {BOOKING_LABEL}
             <ArrowRight className="w-5 h-5" />
           </a>
         </div>
