@@ -9,12 +9,7 @@ function escapeHtml(value: unknown): string {
     .replace(/'/g, "&#39;")
 }
 
-const CONTACT_RECIPIENTS = [
-  "info@wecode4u.com",
-  "alind.gupta@wecode4u.com",
-  "shashwat.gupta@wecode4u.com",
-  "aniruddh.gupta@wecode4u.com",
-]
+const CONTACT_RECIPIENTS = ["shashwat.gupta@wecode4u.com"]
 
 export async function submitContactForm(formData: {
   name: string
