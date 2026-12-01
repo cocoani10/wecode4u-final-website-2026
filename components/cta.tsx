@@ -19,7 +19,7 @@ const steps = [
   {
     title: "Discovery sprint",
     meta: "2 weeks, fixed price",
-    body: "Architecture note, plan and estimate. Price agreed before we start.",
+    body: "Architecture note, plan and estimate. Price agreed before we start. If the plan isn't something you'd act on, you don't pay for the sprint.",
     get: "Architecture note, plan and estimate",
     time: "2 weeks",
     price: "Fixed, agreed upfront",
@@ -27,9 +27,9 @@ const steps = [
   {
     title: "Your long-term team",
     meta: "Ongoing",
-    body: "Senior engineers who build, run and improve it for years.",
+    body: "Senior engineers on your code within 10 working days, who build, run and improve it for years.",
     get: "Senior engineers who build, run and improve it",
-    time: "Ongoing",
+    time: "Starts within 10 working days",
     price: "Monthly per engineer, agreed upfront",
   },
 ]
@@ -118,7 +118,7 @@ export function CTA() {
 
               {/* Trial line */}
               <p className="text-center text-lg text-[#57534e] leading-relaxed max-w-2xl mx-auto mb-8">
-                Start with one engineer for two weeks. If it isn&apos;t working, you pay only for the days worked.
+                Start with one engineer for two weeks. If it isn&apos;t working, you pay only for the days worked.<br /><span className="text-base text-[#78716c]">4 long-term team slots open for Q1 2027.</span>
               </p>
 
               {/* Single CTA */}
