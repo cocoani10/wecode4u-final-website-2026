@@ -10,8 +10,7 @@ const nextConfig = {
     return [
       {
         source: '/book',
-        destination:
-          'https://bookings.cloud.microsoft/bookwithme/user/7afc7f6b1bfe4aed8bf785aa6beccfc0@wecode4u.com/meetingtype/usnM9Dy14k67ulvnulvzeQ2?anonymous&ismsaljsauthenabled',
+        destination: 'https://calendly.com/aniruddhgupta5/discovery-call',
         permanent: false,
       },
     ]
