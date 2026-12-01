@@ -172,7 +172,7 @@ function DashboardPreview() {
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen bg-white pt-24 lg:pt-32 overflow-hidden">
+    <section className="relative bg-white pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
       {/* Subtle Background Pattern */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#fafaf9] via-white to-white" />
       
