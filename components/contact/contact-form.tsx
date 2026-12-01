@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Send, CheckCircle } from "lucide-react"
-import { submitContactForm } from "@/app/actions/contact"
+import { submitContactForm } from "@/lib/web3forms"
 
 const budgetRanges = [
   "Under $25,000",
