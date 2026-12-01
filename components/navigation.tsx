@@ -54,14 +54,6 @@ export function Navigation() {
 
           {/* CTA Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            <a href="/case-studies">
-              <Button
-                variant="ghost"
-                className="text-sm font-medium text-[#1a1916] border border-transparent hover:text-[#fb6e3e] hover:bg-[#fff7f4] hover:border-[#fb6e3e]/20 transition-all"
-              >
-                Case studies
-              </Button>
-            </a>
             <a href={BOOKING_URL}>
               <Button
                 className="bg-[#fb6e3e] hover:bg-[#e85a2a] text-white text-sm font-medium px-5 shadow-lg shadow-[#fb6e3e]/20 hover:shadow-xl hover:shadow-[#fb6e3e]/30 transition-all"
@@ -111,14 +103,6 @@ export function Navigation() {
                 );
               })}
               <div className="flex flex-col gap-2 pt-4 border-t border-[#e7e5e4]">
-                <a href="/case-studies" onClick={() => setMobileMenuOpen(false)}>
-                  <Button
-                    variant="outline"
-                    className="w-full text-sm font-medium border border-transparent hover:text-[#fb6e3e] hover:bg-[#fff7f4] hover:border-[#fb6e3e]/20 transition-all"
-                  >
-                    Case studies
-                  </Button>
-                </a>
                 <a href={BOOKING_URL} onClick={() => setMobileMenuOpen(false)}>
                   <Button
                     className="w-full bg-[#fb6e3e] hover:bg-[#e85a2a] text-white text-sm font-medium"
