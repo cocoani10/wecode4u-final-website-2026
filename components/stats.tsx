@@ -105,7 +105,7 @@ export function Stats() {
                 <Award className="w-4 h-4 text-[#fb6e3e]" />
               </div>
               <div className="text-[3rem] lg:text-[3.5rem] font-bold text-[#1a1916] tracking-[-0.05em] leading-none mb-2">
-                <CountUp to={600} suffix="+" />
+                <CountUp to={1000} suffix="+" />
               </div>
               <div className="text-[15px] font-semibold text-[#1a1916] mb-1">Newspapers on our platform</div>
               <div className="text-[13px] text-[#a8a29e]">eType, 10+ years</div>

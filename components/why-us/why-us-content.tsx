@@ -9,7 +9,7 @@ import { BOOKING_URL, BOOKING_LABEL } from "@/lib/site"
 // ─── Data ──────────────────────────────────────────────────────────────────────
 
 const trustStats = [
-  { value: 600, suffix: "+", label: "Newspapers on our platform" },
+  { value: 1000, suffix: "+", label: "Newspapers on our platform" },
   { value: 2007, suffix: "", text: "2007", label: "Since" },
   { value: 6,   suffix: "+", label: "Clients stay 6+ years on average" },
   { value: 2,   suffix: "×", label: "ISO 27001 and 27701"          },

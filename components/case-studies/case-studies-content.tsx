@@ -17,12 +17,12 @@ const caseStudies = [
     description: "WeCode4U partnered with eType Services to build and scale technology solutions that help community newspapers thrive in the digital era.",
     challenge: "eType needed a dependable long-term technology partner to modernize legacy publishing systems, support multiple newspaper clients, improve performance, and continuously evolve products without service disruption.",
     solution: "WeCode4U provided full-stack development, UI modernization, infrastructure support, payment integrations, subscriber workflows, and scalable publishing tools tailored to the newspaper industry.",
-    result: "A stable, scalable publishing platform now serves 600+ newspapers, continuously evolving without service disruption over a decade-long partnership.",
+    result: "Manual processing capped eType at about 200 newspapers. Once the production and publication portals we built went live, each job dropped from about 30 minutes to about 2, removing an estimated 26,000 hours of manual work a year. The manual team moved to quality control, and eType grew past 1,000 publishers served. Today the platform handles 60,000+ jobs a year, 150,000+ active subscribers and millions of dollars in subscriber payments.",
     results: [
-      { metric: "600",  suffix: "+", label: "Newspapers on our platform",    numeric: true },
-      { metric: "10",   suffix: "+", label: "Years Partnership",             numeric: true },
-      { metric: "Full-stack", suffix: "", label: "Development and ongoing support", numeric: false },
-      { metric: "Dedicated",  suffix: "", label: "Engineering team",          numeric: false },
+      { metric: "1,000+", suffix: "", label: "Publishers served", numeric: false },
+      { metric: "26,000", suffix: "", label: "Hours of manual work removed a year (est.)", numeric: false },
+      { metric: "30 → 2", suffix: "", label: "Minutes per publishing job", numeric: false },
+      { metric: "150K+", suffix: "", label: "Active subscribers", numeric: false },
     ],
     techStack: [".NET", "SQL Server", "Azure", "JavaScript", "Payment Integrations", "API Systems"],
     sidebar: {

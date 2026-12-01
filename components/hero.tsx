@@ -242,7 +242,7 @@ export function Hero() {
               className="mt-12 flex flex-wrap gap-6 justify-center lg:justify-start"
             >
               {[
-                { value: "600+", label: "Newspapers run on software we built" },
+                { value: "1,000+", label: "Newspapers on a platform we built" },
                 { value: "6+ yrs", label: "Clients stay on average" },
                 { value: "2007", label: "Since" },
               ].map((stat) => (
@@ -252,6 +252,14 @@ export function Hero() {
                 </div>
               ))}
             </motion.div>
+
+            {/* Proof strip */}
+            <motion.p
+              variants={itemVariants}
+              className="mt-6 max-w-xl mx-auto lg:mx-0 text-sm text-[#78716c] leading-relaxed border-l-2 border-[#fb6e3e] pl-4 text-left"
+            >
+              <span className="font-semibold text-[#1a1916]">eType Services:</span> each publishing job went from about 30 minutes of manual work to about 2. That removed an estimated 26,000 hours a year and took eType from a 200-newspaper ceiling to 1,000+ publishers served.
+            </motion.p>
           </motion.div>
 
           {/* Right Content - Dashboard Preview */}
