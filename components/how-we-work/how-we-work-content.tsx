@@ -174,10 +174,10 @@ export function HowWeWorkContent() {
               How We Work
             </span>
             <h1 className="text-4xl sm:text-5xl font-bold text-[#1a1916] tracking-[-0.04em] mb-5 text-balance">
-              A Proven Delivery System
+              One senior team. A demo every two weeks.
             </h1>
             <p className="text-xl lg:text-2xl text-[#6b6a67] leading-relaxed max-w-2xl">
-              Structured processes, senior engineers, and a delivery culture built around your outcomes.
+              You see working software every sprint, talk directly to the engineers doing the work, and get a team that stays after launch.
             </p>
           </div>
           <DeliveryJourneyVisual />

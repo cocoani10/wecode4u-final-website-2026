@@ -567,11 +567,11 @@ export function ServicesPageContent() {
               Our Services
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1a1916] tracking-[-0.04em] mb-6 text-balance">
-              Six Specialisms. One Partner.
+              What we build, and keep running.
             </h1>
             <p className="text-xl text-[#78716c] leading-relaxed">
-              Comprehensive software development capabilities to bring your vision to life.
-              From concept to deployment, we handle every aspect of your digital product.
+              Finance and operations systems, data and reporting, integrations and portals.
+              One senior team builds it, runs it and improves it, so nothing gets lost in a handover.
             </p>
           </motion.div>
 
