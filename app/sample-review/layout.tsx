@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 const description = 'A sample of the one-page written note you receive after a WeCode4U technical review, using a fictional company.'
 
 export const metadata: Metadata = {
-  title: 'Sample Technical Review Note | WeCode4U',
+  title: 'Sample Technical Review Note',
   description,
   openGraph: {
     title: 'Sample Technical Review Note | WeCode4U',

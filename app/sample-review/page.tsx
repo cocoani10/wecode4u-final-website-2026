@@ -101,7 +101,7 @@ export default function SampleReviewPage() {
               </table>
             </div>
             <p className={`${p} mt-4`}>
-              <span className={strong}>Payback:</span> if the build costs less than one year of saved hours, it pays for itself within 12 months. That&rsquo;s before counting the lower risk of a key-person absence or a lost Access file.
+              <span className={strong}>Payback:</span>{" "}if the build costs less than one year of saved hours, it pays for itself within 12 months. That&rsquo;s before counting the lower risk of a key-person absence or a lost Access file.
             </p>
 
             <h2 className={h2}>Quick wins this month</h2>
