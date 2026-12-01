@@ -510,18 +510,18 @@ function AIAnimation() {
 
 const services = [
   {
-    title: "Custom App & Product Development",
-    description: "Enterprise software and digital products built to launch, scale, and evolve.",
-    icon: Code2,
-    animation: CodeEditorAnimation,
-    href: "/services#custom-app-dev"
-  },
-  {
     title: "Data Engineering",
     description: "Modern data pipelines, warehousing, analytics systems, ETL automation, and decision-ready reporting.",
     icon: Database,
     animation: DataAnimation,
     href: "/services#data-engineering"
+  },
+  {
+    title: "Custom App & Product Development",
+    description: "Enterprise software and digital products built to launch, scale, and evolve.",
+    icon: Code2,
+    animation: CodeEditorAnimation,
+    href: "/services#custom-app-dev"
   },
   {
     title: "AI & Intelligent Development",
@@ -617,10 +617,10 @@ export function Services() {
             Our Services
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1a1916] tracking-[-0.04em] text-balance">
-            Six Specialisms. One Partner.
+            What we build, and keep running.
           </h2>
           <p className="mt-4 text-lg text-[#78716c] leading-relaxed">
-            Comprehensive software development capabilities to bring your vision to life.
+            Finance and operations systems, data and reporting, integrations and portals. The six specialisms below are how we deliver them.
           </p>
         </motion.div>
 

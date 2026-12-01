@@ -27,17 +27,19 @@ function CountUp({ to, suffix = "", duration = 1.8 }: { to: number; suffix?: str
 const supporting = [
   {
     icon: Clock,
-    value: 30,
-    suffix: "+",
-    label: "Years Experience",
-    sub: "Deep enterprise expertise",
+    value: 2007,
+    suffix: "",
+    label: "Since 2007",
+    sub: "Building business software",
+    static: true,
   },
   {
     icon: Users,
-    value: 100,
-    suffix: "%",
-    label: "Client Retention",
+    value: 6,
+    suffix: "+",
+    label: "Clients stay 6+ years on average",
     sub: "Long-term partnerships",
+    static: false,
   },
 ]
 
@@ -78,14 +80,14 @@ export function Stats() {
             By The Numbers
           </span>
           <h2 className="text-3xl lg:text-4xl font-bold text-[#1a1916] tracking-[-0.04em]">
-            Trusted by Enterprise Teams
+            Proof, not promises
           </h2>
         </motion.div>
 
         {/* Bento grid — hero + supporting + certs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] gap-3">
 
-          {/* ── HERO TILE — 500+ Projects ── */}
+          {/* ── HERO TILE: Newspapers ── */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -103,15 +105,15 @@ export function Stats() {
                 <Award className="w-4 h-4 text-[#fb6e3e]" />
               </div>
               <div className="text-[3rem] lg:text-[3.5rem] font-bold text-[#1a1916] tracking-[-0.05em] leading-none mb-2">
-                <CountUp to={500} suffix="+" />
+                <CountUp to={600} suffix="+" />
               </div>
-              <div className="text-[15px] font-semibold text-[#1a1916] mb-1">Projects Delivered</div>
-              <div className="text-[13px] text-[#a8a29e]">Successful enterprise deployments globally</div>
+              <div className="text-[15px] font-semibold text-[#1a1916] mb-1">Newspapers on our platform</div>
+              <div className="text-[13px] text-[#a8a29e]">eType, 10+ years</div>
             </div>
 
             <div className="mt-8 pt-5 border-t border-[#f0eeec] flex items-center gap-2">
               <div className="w-1.5 h-1.5 rounded-full bg-[#16a34a] animate-pulse" />
-              <span className="text-[11px] text-[#a8a29e] font-medium tracking-wide">Active since 1994</span>
+              <span className="text-[11px] text-[#a8a29e] font-medium tracking-wide">Since 2007</span>
             </div>
           </motion.div>
 
@@ -130,7 +132,7 @@ export function Stats() {
               </div>
               <div>
                 <div className="text-[1.8rem] font-bold text-[#1a1916] tracking-[-0.04em] leading-none mb-1">
-                  <CountUp to={item.value} suffix={item.suffix} />
+                  {item.static ? item.value : <CountUp to={item.value} suffix={item.suffix} />}
                 </div>
                 <div className="text-[13px] font-semibold text-[#44403c]">{item.label}</div>
                 <div className="text-[11px] text-[#a8a29e] mt-0.5">{item.sub}</div>

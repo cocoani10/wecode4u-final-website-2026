@@ -4,7 +4,7 @@ import { motion, useInView } from "framer-motion"
 import { useEffect, useRef } from "react"
 import Image from "next/image"
 import { Users, Heart, Target, Lightbulb, Shield, ArrowRight, Lock, FileCheck } from "lucide-react"
-import { CountUp } from "@/components/shared/count-up"
+import { BOOKING_URL, BOOKING_LABEL } from "@/lib/site"
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
 
@@ -32,10 +32,10 @@ const values = [
 ]
 
 const teamStats = [
-  { value: 25,  suffix: "+", label: "Team Members",        sub: "Senior engineers & specialists" },
-  { value: 10,  suffix: "+", label: "Years Avg Experience", sub: "Per engineer, production-grade" },
-  { value: 3,   suffix: "+", label: "Countries Served",    sub: "Global enterprise clients"      },
-  { value: 12,  suffix: "",  label: "Technology Stacks",   sub: "End-to-end capability"          },
+  { value: "Since 2007",           label: "Engineering partner",        sub: "Building business software"      },
+  { value: "Long-term",            label: "Partnership",                sub: "Clients stay 6+ years on average" },
+  { value: "Senior",               label: "Engineers only",             sub: "Production-grade experience"     },
+  { value: "ISO",                  label: "27001 and 27701",            sub: "Security and privacy certified"  },
 ]
 
 const certifications = [
@@ -97,8 +97,8 @@ function HeroSignalVisual() {
       >
         <div className="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse flex-shrink-0" />
         <div>
-          <div className="text-[11px] font-bold text-[#1a1916] leading-none">30+ Years</div>
-          <div className="text-[9px] text-[#a8a29e] mt-0.5 tracking-wide">Enterprise Delivery</div>
+          <div className="text-[11px] font-bold text-[#1a1916] leading-none">Since 2007</div>
+          <div className="text-[9px] text-[#a8a29e] mt-0.5 tracking-wide">Engineering partner</div>
         </div>
       </motion.div>
 
@@ -125,7 +125,7 @@ function HeroSignalVisual() {
       >
         <div className="w-2 h-2 rounded-full bg-[#fb6e3e] flex-shrink-0" />
         <div>
-          <div className="text-[11px] font-bold text-[#1a1916] leading-none">100% Retention</div>
+          <div className="text-[11px] font-bold text-[#1a1916] leading-none">6+ yrs average stay</div>
           <div className="text-[9px] text-[#a8a29e] mt-0.5 tracking-wide">Long-term clients</div>
         </div>
       </motion.div>
@@ -145,7 +145,7 @@ function HeroSignalVisual() {
         />
         <div className="text-[9px] font-bold text-[#1a1916] leading-snug px-2">WeCode4U</div>
         <div className="w-4 h-px bg-[#e7e5e4] my-1" />
-        <div className="text-[7px] text-[#a8a29e] tracking-widest uppercase">Est. 1994</div>
+        <div className="text-[7px] text-[#a8a29e] tracking-widest uppercase">Est. 2007</div>
       </motion.div>
     </div>
   )
@@ -182,7 +182,7 @@ export function AboutPageContent() {
                 About Us
               </span>
               <h1 className="text-5xl sm:text-6xl lg:text-6xl font-bold text-[#1a1916] tracking-[-0.04em] mb-7 leading-[1.05] text-balance">
-                Three decades of building software that lasts.
+                Building software that lasts, since 2007.
               </h1>
               <p className="text-xl lg:text-2xl text-[#6b6a67] leading-relaxed mb-8 max-w-lg">
                 We partner with companies globally to design, build, and scale systems that drive real business outcomes.
@@ -190,7 +190,7 @@ export function AboutPageContent() {
               <div className="flex items-center gap-3 text-sm text-[#a8a29e]">
                 <span className="font-medium text-[#78716c]">Jaipur, India</span>
                 <span className="text-[#d6d3d1]">·</span>
-                <span>30+ years</span>
+                <span>Since 2007</span>
               </div>
             </motion.div>
 
@@ -351,7 +351,7 @@ export function AboutPageContent() {
                   className="group bg-white rounded-2xl border border-[#e7e5e4] hover:border-[#fb6e3e]/20 p-6 hover:shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-all duration-300"
                 >
                   <div className="text-[2rem] lg:text-[2.25rem] font-semibold text-[#1a1916] tracking-[-0.03em] leading-none mb-1.5">
-                    <CountUp to={stat.value} suffix={stat.suffix} />
+                    {stat.value}
                   </div>
                   <div className="text-[13px] font-semibold text-[#44403c] mb-1">{stat.label}</div>
                   <div className="text-[11px] text-[#a8a29e] tracking-wide">{stat.sub}</div>
@@ -405,10 +405,10 @@ export function AboutPageContent() {
               We&apos;d love to tell you more about how we work and how we can help.
             </p>
             <a
-              href="/contact"
+              href={BOOKING_URL}
               className="inline-flex items-center gap-2.5 bg-[#fb6e3e] text-white px-10 py-4 rounded-full font-semibold text-[15px] hover:bg-[#ea5d2d] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#fb6e3e]/25 transition-all duration-250"
             >
-              Get in Touch
+              {BOOKING_LABEL}
               <ArrowRight className="w-5 h-5" />
             </a>
           </motion.div>

@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
 import { ArrowRight, ArrowUpRight, Zap, Layers, TrendingUp } from "lucide-react"
 import { CountUp } from "@/components/shared/count-up"
+import { BOOKING_URL, BOOKING_LABEL } from "@/lib/site"
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
 
@@ -16,12 +17,12 @@ const caseStudies = [
     description: "WeCode4U partnered with eType Services to build and scale technology solutions that help community newspapers thrive in the digital era.",
     challenge: "eType needed a dependable long-term technology partner to modernize legacy publishing systems, support multiple newspaper clients, improve performance, and continuously evolve products without service disruption.",
     solution: "WeCode4U provided full-stack development, UI modernization, infrastructure support, payment integrations, subscriber workflows, and scalable publishing tools tailored to the newspaper industry.",
-    result: "A stable, scalable publishing platform now serves hundreds of newspaper clients across the US — continuously evolving without service disruption over a decade-long partnership.",
+    result: "A stable, scalable publishing platform now serves 600+ newspapers, continuously evolving without service disruption over a decade-long partnership.",
     results: [
-      { metric: "400",  suffix: "+", label: "Publishing Clients Supported", numeric: true },
-      { metric: "30",   suffix: "+", label: "US States Served",             numeric: true },
+      { metric: "600",  suffix: "+", label: "Newspapers on our platform",    numeric: true },
       { metric: "10",   suffix: "+", label: "Years Partnership",             numeric: true },
-      { metric: "99.9", suffix: "%", label: "Platform Reliability",          numeric: true },
+      { metric: "Full-stack", suffix: "", label: "Development and ongoing support", numeric: false },
+      { metric: "Dedicated",  suffix: "", label: "Engineering team",          numeric: false },
     ],
     techStack: [".NET", "SQL Server", "Azure", "JavaScript", "Payment Integrations", "API Systems"],
     sidebar: {
@@ -33,7 +34,7 @@ const caseStudies = [
       ],
       outcomes: ["Fully modernized legacy publishing stack", "Multi-newspaper client infrastructure", "Zero-disruption continuous evolution", "US-wide subscriber & payment systems"],
     },
-    testimonial: { quote: "WeCode4U has been a trusted long-term technology partner that consistently delivers.", author: "Client", company: "eType Services" },
+    testimonial: { quote: "eType Services owes its success in large part to the software that Alind and his team were able to build.", author: "Thad Swiderski", company: "Founder and President, eType Services" },
   },
   {
     id: "rc-air",
@@ -45,10 +46,10 @@ const caseStudies = [
     solution: "WeCode4U developed a responsive platform with member workflows, content systems, performance optimization, and scalable backend architecture.",
     result: "A high-performance aviation community platform launched with multi-device support, 24/7 availability, and strong user retention driving ongoing membership growth.",
     results: [
-      { metric: "10K",    suffix: "+",  label: "Community Interactions", numeric: true  },
+      { metric: "Member", suffix: "",   label: "Community Portal",        numeric: false },
       { metric: "Multi",  suffix: "",   label: "Platform Web Experience", numeric: false },
       { metric: "24/7",   suffix: "",   label: "Uptime Availability",     numeric: false },
-      { metric: "High",   suffix: "",   label: "User Retention Rate",     numeric: false },
+      { metric: "Scalable", suffix: "", label: "Backend Architecture",    numeric: false },
     ],
     techStack: ["React", "Node.js", "Cloud Hosting", "APIs", "Database Systems"],
     sidebar: {
@@ -70,9 +71,9 @@ const caseStudies = [
     description: "WeCode4U supported Peppy Prints with technology solutions for personalized photo products, gifting workflows, and online growth.",
     challenge: "Peppy Prints needed a reliable ecommerce experience for customized photobooks, photo walls, and personalized gifts while maintaining smooth ordering flows.",
     solution: "WeCode4U helped improve storefront experience, order workflows, responsiveness, customer journeys, and backend processes supporting personalized commerce.",
-    result: "A faster, mobile-optimized storefront with streamlined checkout enabled over 500 custom orders and growing repeat customer rates for Peppy Prints.",
+    result: "A faster, mobile-optimized storefront with streamlined checkout enabled personalized orders and growing repeat customer rates for Peppy Prints.",
     results: [
-      { metric: "500",     suffix: "+", label: "Custom Orders Enabled",  numeric: true  },
+      { metric: "Custom",  suffix: "",  label: "Personalized Orders",    numeric: false },
       { metric: "Fast",    suffix: "",  label: "Checkout Experience",    numeric: false },
       { metric: "Mobile",  suffix: "",  label: "Optimized Storefront",   numeric: false },
       { metric: "Growing", suffix: "",  label: "Repeat Customer Rate",   numeric: false },
@@ -85,7 +86,7 @@ const caseStudies = [
         { label: "Focus",          value: "Mobile-First Commerce" },
         { label: "Delivery Model", value: "Embedded Engineering"  },
       ],
-      outcomes: ["500+ personalized orders enabled", "Streamlined checkout & order flow", "Mobile-optimized storefront", "Growing repeat customer base"],
+      outcomes: ["Personalized orders enabled", "Streamlined checkout & order flow", "Mobile-optimized storefront", "Growing repeat customer base"],
     },
     testimonial: { quote: "We needed a smooth digital buying experience, and WeCode4U helped deliver it.", author: "Client", company: "Peppy Prints" },
   },
@@ -311,8 +312,8 @@ export function CaseStudiesContent() {
               We build scalable software systems that solve real operational problems — predictably, on time, at enterprise quality.
             </p>
             <div className="flex flex-wrap gap-4">
-              <a href="/contact" className="inline-flex items-center gap-2.5 bg-[#fb6e3e] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#ea5d2d] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#fb6e3e]/25 transition-all duration-250">
-                Book Discovery Call
+              <a href={BOOKING_URL} className="inline-flex items-center gap-2.5 bg-[#fb6e3e] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#ea5d2d] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#fb6e3e]/25 transition-all duration-250">
+                {BOOKING_LABEL}
                 <ArrowRight className="w-5 h-5" />
               </a>
               <a href="#etype" className="inline-flex items-center gap-2 text-[#44403c] px-8 py-4 rounded-full font-semibold border border-[#e7e5e4] hover:border-[#fb6e3e]/30 hover:bg-white hover:text-[#1a1916] transition-all duration-250">

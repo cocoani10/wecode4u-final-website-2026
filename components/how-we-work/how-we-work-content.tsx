@@ -3,6 +3,7 @@
 import { ArrowRight, Check } from "lucide-react"
 import { motion, useInView } from "framer-motion"
 import { useRef, useState, useEffect } from "react"
+import { BOOKING_URL, BOOKING_LABEL } from "@/lib/site"
 
 // ─── Delivery Journey Visual ───────────────────────────────────────────────────
 
@@ -83,10 +84,10 @@ function DeliveryJourneyVisual() {
 // ─── Quality Engine Visual ─────────────────────────────────────────────────────
 
 const qualityNodes = [
-  { label: "On-Time Delivery",    value: "96%",  pulseDelay: 0   },
-  { label: "Client Satisfaction", value: "100%", pulseDelay: 0.7 },
-  { label: "CI/CD Ready",         value: "✓",    pulseDelay: 1.4 },
-  { label: "QA Automated",        value: "85%+", pulseDelay: 2.1 },
+  { label: "2-week sprints",      value: "✓", pulseDelay: 0   },
+  { label: "Demo every sprint",   value: "✓", pulseDelay: 0.7 },
+  { label: "CI/CD Ready",         value: "✓", pulseDelay: 1.4 },
+  { label: "Automated tests on every release", value: "✓", pulseDelay: 2.1 },
 ]
 
 function NodeCard({ node }: { node: typeof qualityNodes[0] }) {
@@ -226,8 +227,8 @@ export function HowWeWorkContent() {
           <p className="text-xl text-[#78716c] mb-8">
             Let&apos;s begin with a discovery session to understand your unique needs.
           </p>
-          <a href="/contact" className="inline-flex items-center gap-2 bg-[#fb6e3e] text-white px-8 py-4 rounded-lg font-semibold hover:bg-[#ea5d2d] transition-colors">
-            Schedule a Call
+          <a href={BOOKING_URL} className="inline-flex items-center gap-2 bg-[#fb6e3e] text-white px-8 py-4 rounded-lg font-semibold hover:bg-[#ea5d2d] transition-colors">
+            {BOOKING_LABEL}
             <ArrowRight className="w-5 h-5" />
           </a>
         </div>

@@ -8,36 +8,32 @@ import { Star, ChevronLeft, ChevronRight } from "lucide-react"
 
 const testimonials = [
   {
+    headline:
+      "eType Services owes its success in large part to the software that Alind and his team were able to build.",
     quote:
-      "WeCode4U transformed our vision into a world-class product. Their technical expertise, clear communication, and commitment to quality exceeded our expectations at every stage. They're not just a vendor — they're a true technology partner.",
-    author: "Adam Atacan",
-    role: "CEO, The Atacam Group",
-    initials: "AA",
-    industry: "Consumer Products",
+      "We have worked with them for over a decade... a highly specialized software that was a difficult task for any development team.",
+    author: "Thad Swiderski",
+    role: "Founder and President, eType Services",
+    initials: "TS",
+    industry: "Digital Publishing",
   },
   {
+    headline: "Ten years later, I couldn't be happier with the team.",
     quote:
-      "Thad has delivered exactly what he said he would, and to me, that means a lot. I still use the Postal Service twice every week. But for the future, I'm counting on Thad.",
-    author: "Client",
-    role: "eType Services",
-    initials: "eT",
-    industry: "Newspaper / Publishing",
+      "The work they produce is nothing short of exceptional... dedicated, honest, and strives for perfection.",
+    author: "Don Hamp",
+    role: "Owner, mercolocal",
+    initials: "DH",
+    industry: "",
   },
   {
-    quote:
-      "We needed a dependable long-term engineering partner that could scale with us. WeCode4U became an extension of our team from day one.",
-    author: "Client",
-    role: "SaaS Platform",
-    initials: "SP",
-    industry: "SaaS / Technology",
-  },
-  {
-    quote:
-      "They consistently delivered with transparency, ownership, and speed. Rare to find a partner that combines communication and execution this well.",
-    author: "Client",
-    role: "Enterprise Services",
-    initials: "ES",
-    industry: "Enterprise Services",
+    headline:
+      "They redesigned our online list order system in a difficult crunch and helped salvage an important account.",
+    quote: "",
+    author: "Martin Bruno",
+    role: "Apollo Direct",
+    initials: "MB",
+    industry: "",
   },
 ]
 
@@ -162,7 +158,7 @@ export function Testimonial() {
               </div>
 
               {/* Quote — AnimatePresence keeps card height stable */}
-              <div className="min-h-[120px] sm:min-h-[100px] mb-8 relative overflow-hidden">
+              <div className="min-h-[160px] sm:min-h-[130px] mb-8 relative overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.blockquote
                     key={current}
@@ -172,7 +168,8 @@ export function Testimonial() {
                     transition={{ duration: 0.4, ease: "easeInOut" }}
                     className="text-lg lg:text-xl font-medium text-[#1a1916] leading-relaxed tracking-[-0.02em] max-w-2xl"
                   >
-                    &ldquo;{t.quote}&rdquo;
+                    <strong className="font-bold">&ldquo;{t.headline}&rdquo;</strong>
+                    {t.quote ? <> &ldquo;{t.quote}&rdquo;</> : null}
                   </motion.blockquote>
                 </AnimatePresence>
               </div>
@@ -199,9 +196,11 @@ export function Testimonial() {
                   </div>
 
                   {/* Industry tag */}
+                  {t.industry ? (
                   <span className="hidden sm:inline-flex items-center text-[10.5px] font-semibold text-[#fb6e3e] bg-[#fb6e3e]/[0.07] px-3 py-1 rounded-md tracking-wide flex-shrink-0">
                     {t.industry}
                   </span>
+                  ) : null}
                 </motion.div>
               </AnimatePresence>
             </div>
