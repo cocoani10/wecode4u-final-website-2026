@@ -6,6 +6,11 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async rewrites() {
+    return [
+      { source: '/system-rescue', destination: '/system-rescue/index.html' },
+    ]
+  },
   async redirects() {
     return [
       {

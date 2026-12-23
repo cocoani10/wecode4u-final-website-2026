@@ -1,10 +1,10 @@
-const LAST_UPDATED = "October 26, 2026"
+const LAST_UPDATED = "December 23, 2026"
 
 const sections = [
   {
     title: "Information We Collect",
     body: [
-      "When you submit our contact form, we collect your name, email address, company name (optional), budget range (optional), and the project details you choose to share.",
+      "When you submit a form on our site, we collect your name, email address, and the other details you choose to share, such as company name, company size, budget range, and information about your project or system.",
       "When you visit the site, we automatically collect limited technical and usage data, such as your browser type, device, pages viewed, and approximate location, through analytics tools described below.",
     ],
   },
@@ -25,7 +25,7 @@ const sections = [
   {
     title: "Service Providers",
     body: [
-      "We share information only with service providers that help us operate the site and handle enquiries: Vercel (hosting and analytics), Google (analytics), and Resend (email delivery of contact form submissions). These providers process data on our behalf and only as needed to provide their services.",
+      "We share information only with service providers that help us operate the site and handle enquiries: Vercel (hosting and analytics), Google (analytics), Web3Forms (email delivery of form submissions), and HubSpot (storing and managing enquiries from our landing pages). These providers process data on our behalf and only as needed to provide their services.",
       "We may also disclose information if required by law or to protect our rights, users, or systems.",
     ],
   },
