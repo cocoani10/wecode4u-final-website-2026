@@ -615,6 +615,8 @@ h2 .hl{color:#FB6E3E}
 .hero .visual .chip:nth-of-type(2){top:57%!important}
 .hero .visual .chip:nth-of-type(3){top:60%!important}}
 
+/* launch: the .NET band sits directly on the section, so no inner box, clipped glow or cut corners */
+.band{overflow:visible!important;border-radius:0!important}.band:before{display:none!important}
 /* launch: keep the form inside its card on phones */
 @media(max-width:980px){.offer>*,.offer .pay>*{min-width:0;max-width:100%}#form-btn{white-space:normal;padding-left:16px;padding-right:16px}}
 </style>
