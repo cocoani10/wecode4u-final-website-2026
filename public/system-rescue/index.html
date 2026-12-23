@@ -619,6 +619,10 @@ h2 .hl{color:#FB6E3E}
 .band{overflow:visible!important;border-radius:0!important}.band:before{display:none!important}
 /* launch: three client stories in one row on desktop */
 @media(min-width:901px){#proof-sec .wall{grid-template-columns:repeat(3,1fr)!important}#proof-sec .proof-cta{margin-top:36px!important}}
+/* thank-you step: calendar takes over the card once the form is sent */
+.offer.booking{grid-template-columns:1fr!important;scroll-margin-top:24px}.offer.booking .stack{display:none!important}.offer.booking .pay{border:0!important}
+.cal{margin-top:16px}.cal iframe{display:block;width:100%;height:700px;border:1px solid #E3E6EB;border-radius:12px;background:#fff}
+@media(max-width:700px){.offer.booking .pay{padding:22px 12px!important}}
 /* launch: keep the form inside its card on phones */
 @media(max-width:980px){.offer>*,.offer .pay>*{min-width:0;max-width:100%}#form-btn{white-space:normal;padding-left:16px;padding-right:16px}}
 </style>
@@ -1032,7 +1036,10 @@ jobs.push(post('https://'+H.host+'/submissions/v3/integration/submit/'+H.portalI
 if(C.web3formsKey)jobs.push(post('https://api.web3forms.com/submit',{access_key:C.web3formsKey,subject:C.leadSubject,from_name:'WeCode4U landing page',name:v.name,email:v.email,company:v.company,employees:v.employees||'Not selected',issue:v.issue||'Not selected',message:note},true))}
 const res=await Promise.allSettled(jobs);res.forEach(r=>{if(r.status==='rejected')console.error('Lead send failed:',r.reason)});b.disabled=false;
 if(!v.website&&!res.some(r=>r.status==='fulfilled')){m.style.color='var(--hot)';m.innerHTML='Sorry, that did not send. Please try again, or email <a href="mailto:shashwat.gupta@wecode4u.com">shashwat.gupta@wecode4u.com</a>.';return}
-fm.querySelectorAll('label,input,select,.row2,#form-btn,#form-after,#form-privacy').forEach(x=>x.style.display='none');m.innerHTML='<b>Thank you. We have your details.</b> Now pick a time for your free consultation.<a class="btn full" style="margin-top:14px" href="'+C.calendly+'" target="_blank" rel="noopener">Pick a time</a>'})}
+fm.querySelectorAll('label,input,select,.row2,#form-btn,#form-after,#form-privacy,#book-scar').forEach(x=>x.style.display='none');m.innerHTML='<b>Thank you. We have your details.</b> Now pick a time for your free consultation.';
+$('#form-title').textContent='Last Step: Pick a Time';const card=fm.closest('.offer'),cal=document.createElement('div');cal.className='cal';
+cal.innerHTML='<iframe title="Pick a time for your free consultation" src="'+C.calendly+'?embed_domain='+encodeURIComponent(location.hostname||'www.wecode4u.com')+'&embed_type=Inline&hide_event_type_details=1&primary_color=fb6e3e"></iframe><p class="after">Calendar not loading? <a href="'+C.calendly+'" target="_blank" rel="noopener">Open it in a new tab</a></p>';
+m.after(cal);card.classList.add('booking');const st=$('#sticky');if(st)st.style.setProperty('display','none','important');card.scrollIntoView({block:'start',behavior:'instant'})})}
 const sh='<div class="seats-top"><span>'+(C.seatsTotal-C.seatsLeft)+' of '+C.seatsTotal+' places taken this month</span><em>Only '+C.seatsLeft+' left</em></div><div class="bar"><i style="width:'+((1-C.seatsLeft/C.seatsTotal)*100)+'%"></i></div>';['#seats','#seats2'].forEach(q=>{const e=$(q);if(e)e.innerHTML=sh});
 const tb=$('#tb-text');if(tb)tb.textContent=matchMedia('(max-width:640px)').matches?C.placesText:C.deadlineLabel;}
 </script>

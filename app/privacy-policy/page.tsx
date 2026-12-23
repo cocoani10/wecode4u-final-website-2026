@@ -25,7 +25,7 @@ const sections = [
   {
     title: "Service Providers",
     body: [
-      "We share information only with service providers that help us operate the site and handle enquiries: Vercel (hosting and analytics), Google (analytics), Web3Forms (email delivery of form submissions), and HubSpot (storing and managing enquiries from our landing pages). These providers process data on our behalf and only as needed to provide their services.",
+      "We share information only with service providers that help us operate the site and handle enquiries: Vercel (hosting and analytics), Google (analytics), Web3Forms (email delivery of form submissions), HubSpot (storing and managing enquiries from our landing pages), and Calendly (booking calls). These providers process data on our behalf and only as needed to provide their services.",
       "We may also disclose information if required by law or to protect our rights, users, or systems.",
     ],
   },
