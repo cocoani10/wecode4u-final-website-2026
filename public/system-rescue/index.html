@@ -626,6 +626,24 @@ h2 .hl{color:#FB6E3E}
 /* launch: keep the form inside its card on phones */
 @media(max-width:980px){.offer>*,.offer .pay>*{min-width:0;max-width:100%}#form-btn{white-space:normal;padding-left:16px;padding-right:16px}}
 </style>
+<!-- Ad tracking: Meta Pixel (WeCode4U | Website Pixel). Loads on the live domain only, and never when the visitor sends a Global Privacy Control signal.
+     autoConfig is off, so Meta gets only the page view and the Lead event below, never what is typed into the form. -->
+<script>
+window.wcTrack=(function(){
+  var PIXEL_ID='1735639371491788',utm={},q=new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=(q.get(k)||'').trim().slice(0,100);if(v)utm[k]=v});
+  var on=/^(www\.)?wecode4u\.com$/.test(location.hostname)&&!navigator.globalPrivacyControl;
+  if(on){
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set','autoConfig',false,PIXEL_ID);fbq('init',PIXEL_ID);fbq('track','PageView');
+  }
+  return {
+    query:new URLSearchParams(utm).toString(),
+    source:Object.keys(utm).map(function(k){return k.slice(4)+'='+utm[k]}).join(', ')||'Not from a tagged link',
+    lead:function(){try{if(on&&window.fbq)fbq('track','Lead',{content_name:'System Rescue Consultation'},{eventID:'lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)})}catch(e){}}
+  };
+})();
+</script>
 </head>
 <body>
 <!-- ======================================================================
@@ -1030,15 +1048,17 @@ $('#f-size').insertAdjacentHTML('beforeend',F.size.map(v=>'<option>'+v+'</option
 fm.addEventListener('submit',async e=>{e.preventDefault();const m=$('#form-msg');for(const id of ['f-name','f-email','f-company']){const el=$('#'+id);if(!el.value.trim()||(id==='f-email'&&!el.checkValidity())){el.focus();m.style.color='var(--hot)';m.textContent='Please add your name, a valid work email and your company.';return}}
 m.style.color='';const v=Object.fromEntries(new FormData(fm)),b=$('#form-btn');if(b.disabled)return;b.disabled=true;m.textContent='Sending...';
 const post=async(u,d,ok)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(!r.ok)throw Error(r.status);if(ok&&!(await r.json()).success)throw Error('rejected')};
-const note='Employees: '+(v.employees||'Not selected')+'. System issue: '+(v.issue||'Not selected')+'.',jobs=[],H=C.hubspot||{};
+const T=window.wcTrack||{query:'',source:'Not recorded',lead(){}};
+const note='Employees: '+(v.employees||'Not selected')+'. System issue: '+(v.issue||'Not selected')+'. Ad source: '+T.source+'.',jobs=[],H=C.hubspot||{};
 if(!v.website){if(H.portalId&&H.formId){const n=v.name.trim().split(/\s+/),f=[['firstname',n[0]],['lastname',n.slice(1).join(' ')],['email',v.email],['company',v.company],['message',note]].filter(x=>x[1]).map(x=>({objectTypeId:'0-1',name:x[0],value:x[1]}));
-jobs.push(post('https://'+H.host+'/submissions/v3/integration/submit/'+H.portalId+'/'+H.formId,{fields:f,context:{pageUri:location.href.split('?')[0],pageName:document.title}}))}
-if(C.web3formsKey)jobs.push(post('https://api.web3forms.com/submit',{access_key:C.web3formsKey,subject:C.leadSubject,from_name:'WeCode4U landing page',name:v.name,email:v.email,company:v.company,employees:v.employees||'Not selected',issue:v.issue||'Not selected',message:note},true))}
+jobs.push(post('https://'+H.host+'/submissions/v3/integration/submit/'+H.portalId+'/'+H.formId,{fields:f,context:{pageUri:location.href.split(/[?#]/)[0]+(T.query?'?'+T.query:''),pageName:document.title}}))}
+if(C.web3formsKey)jobs.push(post('https://api.web3forms.com/submit',{access_key:C.web3formsKey,subject:C.leadSubject,from_name:'WeCode4U landing page',name:v.name,email:v.email,company:v.company,employees:v.employees||'Not selected',issue:v.issue||'Not selected',ad_source:T.source,message:note},true))}
 const res=await Promise.allSettled(jobs);res.forEach(r=>{if(r.status==='rejected')console.error('Lead send failed:',r.reason)});b.disabled=false;
 if(!v.website&&!res.some(r=>r.status==='fulfilled')){m.style.color='var(--hot)';m.innerHTML='Sorry, that did not send. Please try again, or email <a href="mailto:shashwat.gupta@wecode4u.com">shashwat.gupta@wecode4u.com</a>.';return}
+if(!v.website)T.lead();
 fm.querySelectorAll('label,input,select,.row2,#form-btn,#form-after,#form-privacy,#book-scar').forEach(x=>x.style.display='none');m.innerHTML='<b>Thank you. We have your details.</b> Now pick a time for your free consultation.';
 $('#form-title').textContent='Last Step: Pick a Time';const card=fm.closest('.offer'),cal=document.createElement('div');cal.className='cal';
-cal.innerHTML='<iframe title="Pick a time for your free consultation" src="'+C.calendly+'?embed_domain='+encodeURIComponent(location.hostname||'www.wecode4u.com')+'&embed_type=Inline&hide_event_type_details=1&primary_color=fb6e3e"></iframe><p class="after">Calendar not loading? <a href="'+C.calendly+'" target="_blank" rel="noopener">Open it in a new tab</a></p>';
+cal.innerHTML='<iframe title="Pick a time for your free consultation" src="'+C.calendly+'?embed_domain='+encodeURIComponent(location.hostname||'www.wecode4u.com')+'&embed_type=Inline&hide_event_type_details=1&primary_color=fb6e3e'+(T.query?'&'+T.query.replace(/"/g,'%22'):'')+'"></iframe><p class="after">Calendar not loading? <a href="'+C.calendly+'" target="_blank" rel="noopener">Open it in a new tab</a></p>';
 m.after(cal);card.classList.add('booking');const st=$('#sticky');if(st)st.style.setProperty('display','none','important');card.scrollIntoView({block:'start',behavior:'instant'})})}
 const sh='<div class="seats-top"><span>'+(C.seatsTotal-C.seatsLeft)+' of '+C.seatsTotal+' places taken this month</span><em>Only '+C.seatsLeft+' left</em></div><div class="bar"><i style="width:'+((1-C.seatsLeft/C.seatsTotal)*100)+'%"></i></div>';['#seats','#seats2'].forEach(q=>{const e=$(q);if(e)e.innerHTML=sh});
 const tb=$('#tb-text');if(tb)tb.textContent=matchMedia('(max-width:640px)').matches?C.placesText:C.deadlineLabel;}

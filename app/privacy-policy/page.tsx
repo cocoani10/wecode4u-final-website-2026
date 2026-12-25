@@ -1,4 +1,4 @@
-const LAST_UPDATED = "December 23, 2026"
+const LAST_UPDATED = "December 25, 2026"
 
 const sections = [
   {
@@ -20,12 +20,15 @@ const sections = [
     title: "Analytics and Cookies",
     body: [
       "We use Google Analytics 4 and Vercel Analytics to measure site traffic and usage. Google Analytics may set cookies or similar identifiers in your browser. You can block or delete cookies in your browser settings, or opt out of Google Analytics using Google's browser add-on.",
+      "On our System Rescue landing page, we also use the Meta Pixel to measure our Facebook and Instagram ads and to improve who sees them. It may set cookies and tells Meta that you visited the page or sent an enquiry, along with technical data such as your IP address and browser type. We do not send Meta the details you enter in the form. The Meta Pixel does not load if your browser sends a Global Privacy Control signal, and you can manage ad settings in your Facebook or Instagram account.",
+      "If you reach that page from one of our ads, we record which ad brought you there with your enquiry.",
     ],
   },
   {
     title: "Service Providers",
     body: [
-      "We share information only with service providers that help us operate the site and handle enquiries: Vercel (hosting and analytics), Google (analytics), Web3Forms (email delivery of form submissions), HubSpot (storing and managing enquiries from our landing pages), and Calendly (booking calls). These providers process data on our behalf and only as needed to provide their services.",
+      "We share the enquiry details you submit only with service providers that help us operate the site and handle enquiries: Vercel (hosting and analytics), Google (analytics), Web3Forms (email delivery of form submissions), HubSpot (storing and managing enquiries from our landing pages), and Calendly (booking calls). These providers process data on our behalf and only as needed to provide their services.",
+      "Meta receives the advertising data described under Analytics and Cookies, and also handles it under its own privacy policy.",
       "We may also disclose information if required by law or to protect our rights, users, or systems.",
     ],
   },
