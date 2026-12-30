@@ -9,6 +9,7 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: '/system-rescue', destination: '/system-rescue/index.html' },
+      { source: '/system-rescue/thank-you', destination: '/system-rescue/thank-you.html' },
     ]
   },
   async redirects() {
